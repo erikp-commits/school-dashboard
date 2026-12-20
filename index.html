@@ -17,175 +17,234 @@
 <link rel="icon" href="icon-192.png">
 <title>School</title>
 <style>
+  /* Rogers Royals: royal blue, white and black. */
   :root {
-    --bg: #f2f3f7; --card: #ffffff; --ink: #14181f; --sub: #5d6673; --faint: #8b93a0; --line: #e6e8ee;
-    --accent: #2b5fd9; --accent-soft: #e8eefc;
-    --red: #c4302b; --red-soft: #fdeceb; --amber: #a85d00; --amber-soft: #fdf2e2; --green: #1a7f45; --green-soft: #e4f5ea;
-    --radius: 16px; --shadow: 0 1px 2px rgba(20, 24, 31, .05), 0 1px 1px rgba(20, 24, 31, .03);
+    --royal: #1f4fd8; --royal-deep: #0f2c8a; --royal-ink: #0b1c55; --black: #0a0c12;
+    --bg: #eef1f8; --card: #ffffff; --ink: #0d1220; --sub: #556074; --faint: #8b94a6; --line: #e4e8f1;
+    --accent: var(--royal); --accent-soft: #e6ecfd;
+    --red: #d1342c; --red-soft: #fdecea; --amber: #b25e00; --amber-soft: #fff1dc; --green: #15803d; --green-soft: #e2f5e8;
+    --radius: 20px; --shadow: 0 1px 2px rgba(13, 18, 32, .04), 0 6px 20px rgba(13, 18, 32, .06);
+    --hero: linear-gradient(150deg, #2a5cf0 0%, #1f4fd8 32%, #0f2c8a 70%, #0a0c12 100%);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0f1115; --card: #1a1d23; --ink: #eef0f4; --sub: #a3abb8; --faint: #747d8a; --line: #2a2e36;
-      --accent: #7aa2ff; --accent-soft: #1e2a45;
-      --red: #ff7b72; --red-soft: #3a1d1c; --amber: #f0b45a; --amber-soft: #3a2b14; --green: #5fd38d; --green-soft: #15301f;
+      --bg: #06080d; --card: #11151f; --ink: #eef1f7; --sub: #a3acbd; --faint: #6f7889; --line: #222838;
+      --accent: #6f95ff; --accent-soft: #17224a;
+      --red: #ff7b72; --red-soft: #3a1918; --amber: #f2b35b; --amber-soft: #33240f; --green: #5fd38d; --green-soft: #10291b;
       --shadow: none;
+      --hero: linear-gradient(150deg, #1f4fd8 0%, #12339e 38%, #0a1a52 70%, #06080d 100%);
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); }
-  body { font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  body { font: 16px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding-bottom: calc(84px + env(safe-area-inset-bottom)); -webkit-font-smoothing: antialiased; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
   a { color: var(--accent); text-decoration: none; }
+  .wrap { max-width: 760px; margin: 0 auto; }
 
-  /* ---- top bar ---- */
-  .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); padding: calc(10px + env(safe-area-inset-top)) 16px 10px; }
-  .bar { display: flex; align-items: center; gap: 6px; max-width: 760px; margin: 0 auto; }
-  .bar h1 { font-size: 22px; letter-spacing: -.02em; margin: 0; flex: 1; }
-  .bar .upd { font-size: 12.5px; color: var(--faint); margin-right: 2px; }
-  .iconbtn { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--sub); }
-  .iconbtn:active { background: var(--line); }
+  /* ---- hero header ---- */
+  .hero { background: var(--hero); color: #fff; padding: calc(14px + env(safe-area-inset-top)) 18px 54px; position: relative; overflow: hidden; }
+  .hero::after { content: ""; position: absolute; right: -60px; top: -40px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.14), rgba(255,255,255,0) 70%); pointer-events: none; }
+  .hero-top { display: flex; align-items: flex-start; gap: 6px; }
+  .hero-top .ttl { flex: 1; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .04em; opacity: .8; text-transform: uppercase; }
+  .hero h1 { margin: 2px 0 0; font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
+  .hero .upd { font-size: 12.5px; opacity: .75; margin-top: 2px; }
+  .iconbtn { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; color: inherit; }
+  .hero .iconbtn { background: rgba(255,255,255,.12); }
+  .hero .iconbtn:active { background: rgba(255,255,255,.24); }
   .iconbtn svg { width: 22px; height: 22px; }
   .spin svg { animation: spin 1s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .kids { display: flex; gap: 4px; background: var(--line); border-radius: 12px; padding: 3px; max-width: 760px; margin: 10px auto 0; }
-  .kids button { flex: 1; height: 36px; border-radius: 9px; font-size: 15px; font-weight: 600; color: var(--sub); display: flex; align-items: center; justify-content: center; gap: 7px; }
-  .kids button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+  .kids { display: flex; gap: 6px; margin-top: 16px; }
+  .kids button { flex: 1; height: 40px; border-radius: 999px; font-size: 15px; font-weight: 700; color: rgba(255,255,255,.85); background: rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; gap: 7px; }
+  .kids button.on { background: #fff; color: var(--royal-ink); }
   .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+  .kids .dot { box-shadow: 0 0 0 2px rgba(255,255,255,.6); }
 
-  main { max-width: 760px; margin: 0 auto; padding: 6px 16px 24px; }
-  .section { margin-top: 18px; }
-  .section > .head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 4px 8px; }
-  .section > .head h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--sub); margin: 0; font-weight: 700; }
-  .section > .head button { font-size: 14px; color: var(--accent); font-weight: 500; }
+  main { padding: 0 16px 24px; margin-top: -38px; position: relative; }
+  .section { margin-top: 22px; }
+  .section > .head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 4px 10px; }
+  .section > .head h2 { font-size: 19px; letter-spacing: -.02em; margin: 0; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .section > .head button { font-size: 14.5px; color: var(--accent); font-weight: 600; }
   .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
   .card + .card { margin-top: 10px; }
+  .count { font-size: 12px; font-weight: 800; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 8px; letter-spacing: 0; }
+  .count.red { background: var(--red-soft); color: var(--red); }
 
   /* list rows */
-  .item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 56px; border-top: 1px solid var(--line); width: 100%; text-align: left; }
+  .item { display: flex; align-items: center; gap: 12px; padding: 13px 16px; min-height: 58px; border-top: 1px solid var(--line); width: 100%; text-align: left; }
   .item:first-child { border-top: 0; }
-  button.item:active, a.item:active { background: var(--line); }
+  button.item:active, a.item:active { background: var(--bg); }
   .item .bar-k { width: 4px; align-self: stretch; border-radius: 4px; flex: none; }
-  .item .body { flex: 1; min-width: 0; }
-  .item .t { font-weight: 600; font-size: 15.5px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .item .body { flex: 1; min-width: 0; color: inherit; }
+  .item .t { font-weight: 650; font-size: 15.5px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .item .s { font-size: 13.5px; color: var(--sub); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .item .r { flex: none; text-align: right; font-size: 13.5px; color: var(--sub); }
-  .item .time { width: 64px; flex: none; font-size: 14px; font-weight: 600; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .item .time { width: 66px; flex: none; font-size: 14px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .item .time small { display: block; font-weight: 500; color: var(--faint); font-size: 12px; }
   .chev { color: var(--faint); flex: none; width: 16px; height: 16px; }
+  .chev svg { width: 16px; height: 16px; }
 
-  .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--line); color: var(--sub); white-space: nowrap; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--bg); color: var(--sub); white-space: nowrap; }
   .chip.red { background: var(--red-soft); color: var(--red); }
   .chip.amber { background: var(--amber-soft); color: var(--amber); }
   .chip.green { background: var(--green-soft); color: var(--green); }
   .chip.blue { background: var(--accent-soft); color: var(--accent); }
+  .chip.sm { padding: 1px 7px; font-size: 11px; }
 
   /* attention */
-  .alert-ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; }
-  .alert-ico svg { width: 18px; height: 18px; }
-  .sev0 .alert-ico { background: var(--red-soft); color: var(--red); }
-  .sev1 .alert-ico { background: var(--amber-soft); color: var(--amber); }
-  .sev2 .alert-ico { background: var(--accent-soft); color: var(--accent); }
-  .allclear { display: flex; align-items: center; gap: 12px; padding: 16px; }
-  .allclear .alert-ico { background: var(--green-soft); color: var(--green); }
+  .ico { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+  .ico svg { width: 19px; height: 19px; }
+  .sev0 .ico { background: var(--red-soft); color: var(--red); }
+  .sev1 .ico { background: var(--amber-soft); color: var(--amber); }
+  .sev2 .ico { background: var(--accent-soft); color: var(--accent); }
+  .allclear { display: flex; align-items: center; gap: 14px; padding: 16px; }
+  .allclear .ico { background: var(--green-soft); color: var(--green); }
 
   /* stat tiles */
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-  .stat { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 12px 10px; text-align: left; }
-  .stat .n { font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
-  .stat .l { font-size: 12.5px; color: var(--sub); margin-top: 2px; }
-  .stat.bad .n { color: var(--red); }
-  .stat.good .n { color: var(--green); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stat { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 13px 13px 11px; text-align: left; }
+  .stat .n { font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+  .stat .l { font-size: 12.5px; color: var(--sub); margin-top: 3px; font-weight: 600; }
+  .stat.lead { background: linear-gradient(160deg, var(--royal), var(--royal-deep)); color: #fff; }
+  .stat.lead .l { color: rgba(255,255,255,.8); }
+  .stat.lead.bad { background: linear-gradient(160deg, #e2473e, #a51f19); }
+
+  /* week strip */
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
+  .wd { background: var(--card); border-radius: 14px; box-shadow: var(--shadow); padding: 8px 0 9px; text-align: center; }
+  .wd .w { font-size: 11px; font-weight: 700; color: var(--faint); text-transform: uppercase; letter-spacing: .04em; }
+  .wd .d { font-size: 18px; font-weight: 800; margin: 1px 0 4px; }
+  .wd .dots { display: flex; gap: 3px; justify-content: center; min-height: 7px; flex-wrap: wrap; padding: 0 4px; }
+  .wd .dots i { width: 6px; height: 6px; border-radius: 50%; display: block; }
+  .wd.today { background: var(--royal); color: #fff; }
+  .wd.today .w { color: rgba(255,255,255,.8); }
+  .wd.today .dots i { box-shadow: 0 0 0 1.5px #fff; }
 
   /* grades */
   .gradegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; padding: 12px; }
-  .gtile { border-radius: 12px; background: var(--bg); padding: 10px 12px; }
-  .gtile .c { font-size: 13px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .gtile .g { font-size: 22px; font-weight: 700; margin-top: 2px; }
-  .gtile .p { font-size: 13px; color: var(--faint); font-weight: 500; margin-left: 4px; }
+  .gtile { border-radius: 14px; background: var(--bg); padding: 11px 12px; text-align: left; }
+  .gtile .c { font-size: 13px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+  .gtile .g { font-size: 24px; font-weight: 800; margin-top: 2px; letter-spacing: -.02em; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .gtile .p { font-size: 13px; color: var(--faint); font-weight: 600; letter-spacing: 0; }
   .gtile.low .g { color: var(--red); }
   .gtile.mid .g { color: var(--amber); }
-  .kidhead { display: flex; align-items: center; gap: 8px; padding: 12px 14px 0; font-weight: 700; }
-  .kidhead .muted { font-weight: 500; color: var(--sub); font-size: 13.5px; }
-  .meter { height: 4px; border-radius: 4px; background: var(--line); margin-top: 6px; overflow: hidden; }
-  .meter > i { display: block; height: 100%; background: var(--green); border-radius: 4px; }
+  .trend { font-size: 12px; font-weight: 800; letter-spacing: 0; }
+  .trend.up { color: var(--green); }
+  .trend.down { color: var(--red); }
+  .kidhead { display: flex; align-items: center; gap: 8px; padding: 14px 16px 0; font-weight: 800; }
+  .kidhead .muted { font-weight: 600; color: var(--sub); font-size: 13.5px; }
+  .meter { height: 5px; border-radius: 5px; background: var(--line); margin-top: 7px; overflow: hidden; }
+  .meter > i { display: block; height: 100%; background: var(--royal); border-radius: 5px; }
   .meter.mid > i { background: var(--amber); }
   .meter.low > i { background: var(--red); }
-  details > summary { list-style: none; cursor: pointer; padding: 12px 14px; color: var(--accent); font-size: 14.5px; font-weight: 500; border-top: 1px solid var(--line); }
+  .spark { width: 70px; height: 26px; flex: none; }
+  details > summary { list-style: none; cursor: pointer; padding: 13px 16px; color: var(--accent); font-size: 14.5px; font-weight: 600; border-top: 1px solid var(--line); }
   details > summary::-webkit-details-marker { display: none; }
 
-  /* segmented filters */
-  .seg { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 4px; margin: 14px -2px 0; scrollbar-width: none; }
-  .seg::-webkit-scrollbar { display: none; }
-  .seg button { flex: none; height: 34px; padding: 0 14px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); font-size: 14px; font-weight: 600; color: var(--sub); }
-  .seg button.on { background: var(--ink); color: var(--bg); }
+  /* to-dos */
+  .todo { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--line); }
+  .todo:first-child { border-top: 0; }
+  .tick { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--faint); flex: none; display: grid; place-items: center; color: #fff; }
+  .tick svg { width: 15px; height: 15px; opacity: 0; }
+  .todo.done .tick { background: var(--royal); border-color: var(--royal); }
+  .todo.done .tick svg { opacity: 1; }
+  .todo.done .t { text-decoration: line-through; color: var(--faint); }
+  .todo .t { font-weight: 600; font-size: 15.5px; }
+  .todo .body { flex: 1; min-width: 0; }
+  .todo .s { font-size: 13px; color: var(--sub); margin-top: 1px; }
+  .addrow { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); align-items: center; }
+  .addrow input[type=text] { flex: 1; min-width: 0; }
+  .addrow select { width: auto; flex: none; }
+  .addrow .btn { flex: none; }
 
-  .day { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; color: var(--sub); margin: 18px 4px 8px; }
+  /* segmented filters */
+  .seg { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 4px; margin: 0 -2px; scrollbar-width: none; }
+  .seg::-webkit-scrollbar { display: none; }
+  .seg button { flex: none; height: 36px; padding: 0 15px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); font-size: 14px; font-weight: 700; color: var(--sub); }
+  .seg button.on { background: var(--royal); color: #fff; }
+  .toolbar { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 10px; }
+  .search { display: flex; align-items: center; gap: 8px; background: var(--bg); border-radius: 12px; padding: 0 12px; margin-bottom: 10px; }
+  .search svg { width: 18px; height: 18px; color: var(--faint); flex: none; }
+  .search input { border: 0; background: none; padding: 11px 0; }
+  .search input:focus { outline: none; }
+
+  .day { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; font-weight: 800; color: var(--sub); margin: 22px 4px 9px; scroll-margin-top: 12px; }
   .day.today { color: var(--accent); }
   .empty { padding: 18px 16px; color: var(--sub); font-size: 15px; }
-  .done-btn { flex: none; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--sub); }
+  .done-btn { flex: none; height: 32px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--line); font-size: 13px; font-weight: 700; color: var(--sub); }
   .done-btn.on { background: var(--green-soft); color: var(--green); border-color: transparent; }
+  .mini { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: var(--sub); flex: none; border: 1.5px solid var(--line); }
+  .mini svg { width: 17px; height: 17px; }
   .item.faded { opacity: .5; }
-  .toggle { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--sub); margin: 12px 4px 0; }
+  .toggle { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--sub); }
 
   /* bottom tabs */
-  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: color-mix(in srgb, var(--card) 92%, transparent); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
-  .tabs .in { display: flex; max-width: 760px; margin: 0 auto; }
-  .tabs button { flex: 1; height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600; color: var(--faint); position: relative; }
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: color-mix(in srgb, var(--card) 90%, transparent); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  .tabs .in { display: flex; max-width: 760px; margin: 0 auto; padding: 6px 6px 4px; }
+  .tabs button { flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 700; color: var(--faint); position: relative; border-radius: 14px; }
   .tabs button svg { width: 24px; height: 24px; }
   .tabs button.on { color: var(--accent); }
-  .tabs .badge { position: absolute; top: 6px; left: calc(50% + 6px); min-width: 18px; height: 18px; border-radius: 9px; background: var(--red); color: #fff; font-size: 11px; display: grid; place-items: center; padding: 0 5px; }
+  .tabs button.on::before { content: ""; position: absolute; top: 4px; width: 46px; height: 30px; border-radius: 999px; background: var(--accent-soft); z-index: -1; }
+  .tabs .badge { position: absolute; top: 3px; left: calc(50% + 8px); min-width: 18px; height: 18px; border-radius: 9px; background: var(--red); color: #fff; font-size: 11px; display: grid; place-items: center; padding: 0 5px; }
 
   /* settings */
-  .form { padding: 14px; }
-  .form h3 { margin: 0 0 10px; font-size: 16px; }
+  .form { padding: 16px; }
   .field { margin-bottom: 10px; }
-  .field label { display: block; font-size: 13px; color: var(--sub); margin-bottom: 4px; font-weight: 600; }
-  input, select, textarea { font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; }
+  .field label { display: block; font-size: 13px; color: var(--sub); margin-bottom: 5px; font-weight: 700; }
+  input, select, textarea { font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1.5px solid transparent; border-radius: 12px; padding: 10px 12px; width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
   input[type=color] { padding: 3px; height: 44px; width: 52px; flex: none; }
-  input[type=checkbox] { width: 20px; height: 20px; }
+  input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--royal); }
   .rowf { display: flex; gap: 8px; align-items: center; }
-  .block { border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin-bottom: 10px; }
-  .btn { height: 44px; padding: 0 18px; border-radius: 12px; background: var(--line); font-weight: 600; font-size: 15px; }
-  .btn.primary { background: var(--accent); color: #fff; width: 100%; }
-  .btn.small { height: 36px; font-size: 14px; }
+  .block { border: 1.5px solid var(--line); border-radius: 14px; padding: 10px; margin-bottom: 10px; }
+  .btn { height: 44px; padding: 0 18px; border-radius: 12px; background: var(--bg); font-weight: 700; font-size: 15px; }
+  .btn.primary { background: var(--royal); color: #fff; width: 100%; height: 52px; border-radius: 14px; font-size: 16px; }
+  .btn.small { height: 38px; font-size: 14px; }
+  .btn.royal { background: var(--royal); color: #fff; }
   .note { font-size: 13.5px; color: var(--sub); margin-top: 8px; line-height: 1.45; }
   .help { font-size: 14px; color: var(--sub); padding-left: 18px; margin: 10px 0 0; }
   .help li { margin-bottom: 5px; }
 
-  #toast { position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-size: 14px; display: none; z-index: 30; max-width: 90vw; }
-  #gate { position: fixed; inset: 0; background: var(--bg); display: none; flex-direction: column; align-items: center; justify-content: flex-start; z-index: 40; padding: calc(12vh + env(safe-area-inset-top)) 24px 24px; }
+  #toast { position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--black); color: #fff; padding: 11px 18px; border-radius: 14px; font-size: 14px; font-weight: 600; display: none; z-index: 30; max-width: 90vw; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+
+  /* PIN screen */
+  #gate { position: fixed; inset: 0; background: var(--hero); display: none; flex-direction: column; align-items: center; justify-content: flex-start; z-index: 40; padding: calc(14vh + env(safe-area-inset-top)) 24px 24px; color: #fff; }
   #gate .gate-in { width: 100%; max-width: 340px; text-align: center; }
-  #gate .logo { width: 64px; height: 64px; border-radius: 18px; background: #2b5fd9; color: #fff; display: grid; place-items: center; margin: 0 auto 18px; }
-  #gate .logo svg { width: 36px; height: 36px; }
-  #gate h2 { margin: 0 0 6px; font-size: 24px; letter-spacing: -.02em; }
-  #gate .hint { color: var(--sub); font-size: 15px; margin: 0 0 22px; }
+  #gate .logo { width: 72px; height: 72px; border-radius: 22px; background: #fff; color: var(--royal); display: grid; place-items: center; margin: 0 auto 18px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  #gate .logo svg { width: 40px; height: 40px; }
+  #gate h2 { margin: 0 0 6px; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+  #gate .hint { color: rgba(255,255,255,.8); font-size: 15px; margin: 0 0 24px; }
   #gate .pinwrap { position: relative; }
-  #gate input { text-align: center; font-size: 28px; letter-spacing: .35em; height: 60px; border-radius: 14px; border: 2px solid var(--line); background: var(--card); padding: 0 52px; }
-  #gate input:focus { outline: none; border-color: var(--accent); }
-  #gate .eye { position: absolute; right: 6px; top: 8px; width: 44px; height: 44px; color: var(--faint); display: grid; place-items: center; }
+  #gate input { text-align: center; font-size: 28px; letter-spacing: .35em; height: 62px; border-radius: 16px; border: 2px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12); color: #fff; padding: 0 52px; }
+  #gate input:focus { outline: none; border-color: #fff; }
+  #gate .eye { position: absolute; right: 6px; top: 9px; width: 44px; height: 44px; color: rgba(255,255,255,.75); display: grid; place-items: center; }
   #gate .eye svg { width: 22px; height: 22px; }
-  #gate .msg { min-height: 22px; margin: 10px 0 12px; font-size: 15px; font-weight: 600; color: var(--red); }
-  #gate .btn.primary { height: 52px; font-size: 17px; border-radius: 14px; }
-  #gate .btn.primary:disabled { opacity: .6; }
+  #gate .msg { min-height: 22px; margin: 12px 0 14px; font-size: 15px; font-weight: 700; color: #ffd1cc; }
+  #gate .btn.primary { background: #fff; color: var(--royal-ink); height: 54px; font-size: 17px; border-radius: 16px; }
+  #gate .btn.primary:disabled { opacity: .7; }
   #gate.shake .pinwrap { animation: shake .35s; }
   @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
 
   @media (min-width: 900px) {
-    main, .bar, .kids, .tabs .in { max-width: 1040px; }
-    .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; align-items: start; }
+    .wrap, .tabs .in { max-width: 1060px; }
+    .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; align-items: start; }
   }
 </style>
 </head>
 <body>
-<div class="top">
-  <div class="bar">
-    <h1>School</h1>
-    <span class="upd" id="upd"></span>
-    <button class="iconbtn" id="syncBtn" title="Sync now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
-    <button class="iconbtn" data-tab="settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="ttl"><div class="eyebrow" id="today"></div><h1 id="title">School</h1><div class="upd" id="upd"></div></div>
+      <button class="iconbtn" id="syncBtn" title="Sync now" aria-label="Sync now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+      <button class="iconbtn" data-tab="settings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+    <div class="kids" id="kids"></div>
   </div>
-  <div class="kids" id="kids"></div>
-</div>
-<main id="view"><div class="empty">Loading…</div></main>
+</header>
+<main class="wrap" id="view"><div class="card"><div class="empty">Loading…</div></div></main>
 <nav class="tabs"><div class="in" id="tabs"></div></nav>
 <div id="toast"></div>
 <div id="gate"><form class="gate-in" id="pinForm" autocomplete="on" onsubmit="return false">
@@ -202,7 +261,7 @@
 </form></div>
 
 <script>
-const S = { data: null, kid: localStorage.getItem('fsd_kid') || 'all', tab: 'home', aFilter: 'missing', eCat: 'All', showDone: false, pin: localStorage.getItem('fsd_pin') || '', syncing: false };
+const S = { data: null, kid: localStorage.getItem('fsd_kid') || 'all', tab: 'home', aFilter: 'missing', eCat: 'All', eQuery: '', showDone: false, pin: localStorage.getItem('fsd_pin') || '', syncing: false, scrollTo: '' };
 const TZ = 'America/Chicago';
 const ICON = {
   home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -212,9 +271,12 @@ const ICON = {
   mail: '<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 9 6.5 9-6.5"/>',
   alert: '<path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
-  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  todo: '<path d="M9 6h11M9 12h11M9 18h6"/><path d="M4 6h.01M4 12h.01M4 18h.01"/><path d="M19 15v6M16 18h6"/>',
+  due: '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   chev: '<path d="m9 6 6 6-6 6"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
 };
 const svg = (k, sw) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw || 2}" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const TABS = [['home', 'Home', 'home'], ['assignments', 'Work', 'work'], ['grades', 'Grades', 'grades'], ['calendar', 'Calendar', 'cal'], ['email', 'Email', 'mail']];
@@ -237,45 +299,50 @@ async function call(fn, ...args) {
 }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = id => document.getElementById(id);
-function toast(msg, ms) { const t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', ms || 3000); }
+function toast(msg, ms) { const t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', ms || 2600); }
 
 /* ---------- dates ---------- */
-const fmt = (d, o) => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: TZ }, o)).format(new Date(d));
+const DAY = 864e5;
+const toDate = v => v instanceof Date ? v : new Date(/^\d{4}-\d{2}-\d{2}$/.test(String(v)) ? v + 'T12:00:00' : v);
+const fmt = (d, o) => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: TZ }, o)).format(toDate(d));
 const dayKey = d => fmt(d, { year: 'numeric', month: '2-digit', day: '2-digit' });
+const dayId = d => 'd' + dayKey(d).replace(/\D/g, '');
 const isToday = d => dayKey(d) === dayKey(new Date());
-const isTomorrow = d => dayKey(d) === dayKey(new Date(Date.now() + 864e5));
+const isTomorrow = d => dayKey(d) === dayKey(new Date(Date.now() + DAY));
 const dayLabel = d => isToday(d) ? 'Today' : isTomorrow(d) ? 'Tomorrow' : fmt(d, { weekday: 'long', month: 'short', day: 'numeric' });
 const shortDay = d => !d ? '' : isToday(d) ? 'today' : isTomorrow(d) ? 'tomorrow' : fmt(d, { weekday: 'short', month: 'short', day: 'numeric' });
 const timeOf = d => fmt(d, { hour: 'numeric', minute: '2-digit' }).replace(':00', '').replace(' ', ' ');
 function ago(iso) {
-  if (!iso) return 'not synced';
+  if (!iso) return 'Not synced yet';
   const m = Math.round((Date.now() - new Date(iso)) / 6e4);
-  return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' hr ago' : fmt(iso, { month: 'short', day: 'numeric' });
+  return 'Updated ' + (m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' hr ago' : fmt(iso, { month: 'short', day: 'numeric' }));
 }
-const DAY = 864e5;
 
 /* ---------- kids + filters ---------- */
 const kidById = id => (S.data.kids || []).find(k => k.Id === id);
-const kidColor = id => { const k = kidById(id); return k ? k.Color || '#2b5fd9' : '#8b93a0'; };
+const kidColor = id => { const k = kidById(id); return k ? k.Color || '#1f4fd8' : '#8b94a6'; };
 const kidName = id => { const k = kidById(id); return k ? k.Name : ''; };
 function forKid(f) {
   if (S.kid === 'all') return true;
   const ids = String(f || '').split(',').map(s => s.trim()).filter(Boolean);
   return !ids.length || ids.includes('both') || ids.includes(S.kid);
 }
-function kidsOf(f) { return String(f || '').split(',').filter(id => id && id !== 'both'); }
-function barColor(f) { const ids = kidsOf(f); return ids.length === 1 ? kidColor(ids[0]) : 'var(--line)'; }
+const kidsOf = f => String(f || '').split(',').filter(id => id && id !== 'both');
+const barColor = f => { const ids = kidsOf(f); return ids.length === 1 ? kidColor(ids[0]) : 'var(--line)'; };
 const kidSuffix = f => S.kid === 'all' ? kidsOf(f).map(kidName).join(' & ') : '';
 const isTrue = v => v === true || v === 'TRUE';
 
 /* ---------- data slices ---------- */
 const assignments = () => (S.data.assignments || []).filter(a => forKid(a.Kid));
 const missing = () => assignments().filter(a => ['Missing', 'Late', 'Incomplete'].includes(a.Status));
-const dueSoon = () => assignments().filter(a => ['Upcoming', 'Not graded', 'Turned in'].includes(a.Status) && a.Due && new Date(a.Due) >= Date.now() - 6 * 36e5 && new Date(a.Due) < Date.now() + 7 * DAY).sort((a, b) => new Date(a.Due) - new Date(b.Due));
+const OPEN_WORK = ['Upcoming', 'Not graded', 'Turned in'];
+const dueSoon = () => assignments().filter(a => OPEN_WORK.includes(a.Status) && a.Due && new Date(a.Due) >= Date.now() - 6 * 36e5 && new Date(a.Due) < Date.now() + 7 * DAY).sort((a, b) => new Date(a.Due) - new Date(b.Due));
 const events = () => (S.data.events || []).filter(e => forKid(e.Kid));
 const emails = () => (S.data.emails || []).filter(e => forKid(e.Kids));
 const openEmails = () => emails().filter(e => !isTrue(e.Handled));
 const recentOpen = days => openEmails().filter(e => new Date(e.Date) > Date.now() - days * DAY);
+const todos = () => (S.data.todos || []).filter(t => forKid(t.Kid));
+const openTodos = () => todos().filter(t => !isTrue(t.Done));
 
 // Overview grade per kid + course: the current term's main grade; if the current term has none
 // yet, the most recent term that has started. "Year to date" rows stay on the Grades tab.
@@ -306,17 +373,41 @@ const pct = g => { const p = parseFloat(g.Percent); return isNaN(p) ? null : p; 
 const level = p => p == null ? '' : p < 70 ? 'low' : p < 80 ? 'mid' : '';
 const shortCourse = c => String(c).replace(/\s+\d+$/, '').replace(/ Concepts\/Skills$/, '');
 
+/* Grade history: one point per day per course, recorded at each sync. */
+function history(kid, course) {
+  return (S.data.gradeHistory || []).filter(h => h[1] === kid && h[2] === course && h[3] !== '' && !isNaN(+h[3])).map(h => [h[0], +h[3]]).sort((a, b) => a[0] < b[0] ? -1 : 1);
+}
+function trend(kid, course) {
+  const h = history(kid, course);
+  if (h.length < 2) return null;
+  const weekAgo = new Date(Date.now() - 7 * DAY).toISOString().slice(0, 10);
+  const before = h.filter(x => x[0] <= weekAgo).pop() || h[0];
+  const d = Math.round((h[h.length - 1][1] - before[1]) * 10) / 10;
+  return Math.abs(d) < 0.5 ? null : d;
+}
+const trendTag = d => d == null ? '' : `<span class="trend ${d > 0 ? 'up' : 'down'}">${d > 0 ? '▲' : '▼'}${Math.abs(d)}</span>`;
+function sparkline(kid, course) {
+  const h = history(kid, course).slice(-30);
+  if (h.length < 2) return '';
+  const vals = h.map(x => x[1]); const lo = Math.min(...vals) - 1, hi = Math.max(...vals) + 1;
+  const pts = vals.map((v, i) => `${(i / (vals.length - 1) * 66 + 2).toFixed(1)},${(24 - (v - lo) / (hi - lo) * 20).toFixed(1)}`).join(' ');
+  const last = pts.split(' ').pop().split(',');
+  return `<svg class="spark" viewBox="0 0 70 26"><polyline points="${pts}" fill="none" stroke="var(--royal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${last[0]}" cy="${last[1]}" r="2.6" fill="var(--royal)"/></svg>`;
+}
+
 /* Needs attention: missing work, low grades, cancelled events and time-sensitive email. */
 const ALERT_CATS = ['Attendance', 'Schedule change', 'Fees & lunch'];
+const gmailLink = t => `https://mail.google.com/mail/u/${encodeURIComponent(S.data.account)}/#all/${encodeURIComponent(t)}`;
 function attention() {
   const out = [];
   missing().forEach(a => out.push({ sev: 0, icon: 'alert', kid: a.Kid, title: a.Name, sub: `${shortCourse(a.Course)} · ${a.Status.toLowerCase()} · was due ${shortDay(a.Due)}`, go: 'assignments' }));
   latestGrades().filter(g => pct(g) != null && pct(g) < 80).forEach(g => out.push({ sev: 1, icon: 'grades', kid: g.Kid, title: `${shortCourse(g.Course)}: ${g.Grade} (${pct(g)}%)`, sub: 'Grade below 80%', go: 'grades' }));
+  latestGrades().filter(g => (trend(g.Kid, g.Course) || 0) <= -3).forEach(g => out.push({ sev: 1, icon: 'grades', kid: g.Kid, title: `${shortCourse(g.Course)} dropped ${Math.abs(trend(g.Kid, g.Course))}%`, sub: `Now ${g.Grade} (${pct(g)}%) · since last week`, go: 'grades' }));
   events().filter(e => /^CANCEL/i.test(e.Title) && new Date(e.Start) < Date.now() + 7 * DAY && new Date(e.Start) > Date.now()).forEach(e => out.push({ sev: 1, icon: 'cal', kid: e.Kid, title: e.Title.replace(/^CANCELL?ED:\s*/i, '') + ' is cancelled', sub: dayLabel(e.Start) + ' · ' + e.Source, go: 'calendar' }));
-  recentOpen(7).filter(e => ALERT_CATS.includes(e.Category)).forEach(e => out.push({ sev: 2, icon: 'mail', kid: e.Kids, title: e.Subject, sub: `${e.Category} · ${shortDay(e.Date)}`, href: gmailLink(e.ThreadId), mid: e.MessageId }));
+  openTodos().filter(t => t.Due && toDate(t.Due) < new Date(Date.now() + DAY)).forEach(t => out.push({ sev: 1, icon: 'todo', kid: t.Kid, title: t.Text, sub: 'To-do · due ' + shortDay(t.Due), go: 'home' }));
+  recentOpen(7).filter(e => ALERT_CATS.includes(e.Category)).forEach(e => out.push({ sev: 2, icon: 'mail', kid: e.Kids, title: e.Subject, sub: `${e.Category} · ${shortDay(e.Date)}`, href: gmailLink(e.ThreadId) }));
   return out.sort((a, b) => a.sev - b.sev);
 }
-const gmailLink = t => `https://mail.google.com/mail/u/${encodeURIComponent(S.data.account)}/#all/${encodeURIComponent(t)}`;
 
 /* ---------- shared row renderers ---------- */
 function eventRow(e) {
@@ -324,10 +415,16 @@ function eventRow(e) {
   const who = kidSuffix(e.Kid);
   const loc = e.Location ? ' · ' + esc(String(e.Location).split('\n')[0]) : '';
   return `<div class="item"><span class="bar-k" style="background:${esc(barColor(e.Kid))}"></span>
-    <div class="time">${isTrue(e.AllDay) ? 'All day' : esc(timeOf(e.Start))}</div>
+    <div class="time">${isTrue(e.AllDay) ? 'All day' : esc(timeOf(e.Start))}${e._date ? `<small>${esc(fmt(e.Start, { month: 'short', day: 'numeric' }))}</small>` : ''}</div>
     <div class="body"><div class="t"${cancelled ? ' style="text-decoration:line-through;color:var(--red)"' : ''}>${esc(e.Title)}</div>
     <div class="s">${who ? esc(who) + ' · ' : ''}${esc(e.Source)}${loc}</div></div>
-    ${e.Location ? `<a class="iconbtn" href="https://maps.google.com/?q=${encodeURIComponent(e.Location)}" target="_blank" title="Map" style="width:34px;height:34px">${svg('chev')}</a>` : ''}</div>`;
+    ${e.Location ? `<a class="mini" href="https://maps.google.com/?q=${encodeURIComponent(e.Location)}" target="_blank" aria-label="Map">${svg('pin')}</a>` : ''}</div>`;
+}
+function dueRow(a) {
+  const who = kidSuffix(a.Kid);
+  return `<div class="item"><span class="bar-k" style="background:${esc(kidColor(a.Kid))}"></span>
+    <div class="time" style="color:var(--accent)">Due</div>
+    <div class="body"><div class="t">${esc(a.Name)}</div><div class="s">${who ? esc(who) + ' · ' : ''}${esc(shortCourse(a.Course))}</div></div>${statusChip(a.Status)}</div>`;
 }
 function statusChip(s) {
   const c = { Missing: 'red', Late: 'amber', Incomplete: 'amber', Graded: 'green', Upcoming: 'blue' }[s] || '';
@@ -339,21 +436,46 @@ function assignmentRow(a) {
   const who = kidSuffix(a.Kid);
   return `<div class="item"><span class="bar-k" style="background:${esc(kidColor(a.Kid))}"></span>
     <div class="body"><div class="t">${esc(a.Name)}</div><div class="s">${who ? esc(who) + ' · ' : ''}${esc(shortCourse(a.Course))} · due ${esc(shortDay(a.Due))}</div></div>
-    <div class="r">${a.Status === 'Graded' && !isNaN(p) ? `<div style="font-weight:700;color:var(--${p < 70 ? 'red' : p < 80 ? 'amber' : 'ink'})">${Math.round(p)}%</div><div style="font-size:12px">${score}</div>` : statusChip(a.Status)}</div></div>`;
+    <div class="r">${a.Status === 'Graded' && !isNaN(p) ? `<div style="font-weight:800;font-size:16px;color:var(--${p < 70 ? 'red' : p < 80 ? 'amber' : 'ink'})">${Math.round(p)}%</div><div style="font-size:12px">${score}</div>` : statusChip(a.Status)}</div></div>`;
 }
 const CAT_CLASS = { 'Missing work': 'red', Attendance: 'amber', 'Schedule change': 'amber', Grades: 'blue', 'Fees & lunch': 'amber', Sports: 'green' };
-function emailRow(e) {
+function emailRow(e, withTodo) {
   const done = isTrue(e.Handled);
   const who = kidSuffix(e.Kids);
   return `<div class="item ${done ? 'faded' : ''}"><span class="bar-k" style="background:${esc(barColor(e.Kids))}"></span>
     <a class="body" href="${gmailLink(e.ThreadId)}" target="_blank"><div class="t">${esc(e.Subject)}</div>
-    <div class="s"><span class="chip ${CAT_CLASS[e.Category] || ''}" style="padding:1px 7px;font-size:11px">${esc(e.Category)}</span> ${who ? esc(who) + ' · ' : ''}${esc(e.Source)} · ${esc(shortDay(e.Date))}</div></a>
-    <button class="done-btn ${done ? 'on' : ''}" data-done="${esc(e.MessageId)}">${done ? 'Done' : 'Mark done'}</button></div>`;
+    <div class="s"><span class="chip sm ${CAT_CLASS[e.Category] || ''}">${esc(e.Category)}</span> ${who ? esc(who) + ' · ' : ''}${esc(e.Source)} · ${esc(shortDay(e.Date))}</div></a>
+    ${withTodo ? `<button class="mini" data-todofrom="${esc(e.MessageId)}" aria-label="Make a to-do">${svg('todo')}</button>` : ''}
+    <button class="done-btn ${done ? 'on' : ''}" data-done="${esc(e.MessageId)}">${done ? 'Done' : 'Done?'}</button></div>`;
+}
+function todoRow(t) {
+  const done = isTrue(t.Done);
+  const who = kidSuffix(t.Kid);
+  const overdue = !done && t.Due && toDate(t.Due) < new Date(new Date().setHours(0, 0, 0, 0));
+  const bits = [who, t.Due ? 'due ' + shortDay(t.Due) : ''].filter(Boolean).join(' · ');
+  return `<div class="todo ${done ? 'done' : ''}"><button class="tick" data-tick="${esc(t.Id)}" aria-label="${done ? 'Mark not done' : 'Mark done'}">${svg('check', 3)}</button>
+    <div class="body"><div class="t">${esc(t.Text)}</div>${bits || t.Link ? `<div class="s"${overdue ? ' style="color:var(--red);font-weight:700"' : ''}>${esc(bits)}${t.Link ? `${bits ? ' · ' : ''}<a href="${esc(t.Link)}" target="_blank">email</a>` : ''}</div>` : ''}</div>
+    ${done ? `<button class="mini" data-deltodo="${esc(t.Id)}" aria-label="Delete">${svg('trash')}</button>` : ''}</div>`;
 }
 const section = (title, body, more) => `<div class="section"><div class="head"><h2>${title}</h2>${more ? `<button data-tab="${more[0]}">${more[1]}</button>` : ''}</div>${body}</div>`;
 const card = inner => `<div class="card">${inner}</div>`;
+function kidSelect(id, sel) {
+  return `<select id="${id}" aria-label="Which kid"><option value="both"${!sel || sel === 'both' ? ' selected' : ''}>Both</option>${(S.data.kids || []).map(k => `<option value="${esc(k.Id)}"${sel === k.Id ? ' selected' : ''}>${esc(k.Name)}</option>`).join('')}</select>`;
+}
 
 /* ---------- views ---------- */
+function weekStrip() {
+  const start = new Date(new Date().setHours(12, 0, 0, 0));
+  const evs = events(), due = assignments().filter(a => a.Due && OPEN_WORK.concat(['Missing']).includes(a.Status));
+  return `<div class="week">${[0, 1, 2, 3, 4, 5, 6].map(i => {
+    const d = new Date(start.getTime() + i * DAY), k = dayKey(d);
+    const dots = [];
+    evs.filter(e => dayKey(e.Start) === k).forEach(e => dots.push(barColor(e.Kid) === 'var(--line)' ? 'var(--faint)' : kidColor(kidsOf(e.Kid)[0])));
+    due.filter(a => dayKey(a.Due) === k).forEach(a => dots.push(kidColor(a.Kid)));
+    return `<button class="wd ${i === 0 ? 'today' : ''}" data-day="${dayId(d)}"><div class="w">${esc(fmt(d, { weekday: 'short' }))}</div><div class="d">${esc(fmt(d, { day: 'numeric' }))}</div><div class="dots">${dots.slice(0, 6).map(c => `<i style="background:${esc(c)}"></i>`).join('')}</div></button>`;
+  }).join('')}</div>`;
+}
+
 function homeView() {
   const att = attention();
   const now = Date.now();
@@ -362,16 +484,17 @@ function homeView() {
   const next = soon.length ? [] : events().filter(e => new Date(e.Start) >= now).slice(0, 3);
   const due = dueSoon();
   const grades = latestGrades();
-  const mail = recentOpen(7).filter(e => !ALERT_CATS.includes(e.Category)).slice(0, 5);
+  const mail = recentOpen(7).filter(e => !ALERT_CATS.includes(e.Category)).slice(0, 4);
   const weekEvents = events().filter(e => new Date(e.Start) >= now && new Date(e.Start) < now + 7 * DAY).length;
   const hasIC = S.data.settings.icPassSet;
+  const td = todos().filter(t => !isTrue(t.Done) || (t.DoneAt && new Date(t.DoneAt) > now - DAY));
 
   const attBody = att.length
     ? card(att.slice(0, 8).map(a => {
-        const inner = `<span class="alert-ico">${svg(a.icon)}</span><div class="body"><div class="t">${esc(a.title)}</div><div class="s">${kidSuffix(a.kid) ? esc(kidSuffix(a.kid)) + ' · ' : ''}${esc(a.sub)}</div></div><span class="chev">${svg('chev')}</span>`;
+        const inner = `<span class="ico">${svg(a.icon)}</span><div class="body"><div class="t">${esc(a.title)}</div><div class="s">${kidSuffix(a.kid) ? esc(kidSuffix(a.kid)) + ' · ' : ''}${esc(a.sub)}</div></div><span class="chev">${svg('chev')}</span>`;
         return a.href ? `<a class="item sev${a.sev}" href="${a.href}" target="_blank">${inner}</a>` : `<button class="item sev${a.sev}" data-tab="${a.go}">${inner}</button>`;
-      }).join('') + (att.length > 8 ? `<div class="empty" style="padding:10px 14px;font-size:14px">+${att.length - 8} more</div>` : ''))
-    : card(`<div class="allclear"><span class="alert-ico">${svg('check', 2.5)}</span><div><div style="font-weight:700">All clear</div><div class="s" style="color:var(--sub);font-size:14px">No missing work, low grades or urgent email.</div></div></div>`);
+      }).join('') + (att.length > 8 ? `<div class="empty" style="padding:10px 16px;font-size:14px">+${att.length - 8} more</div>` : ''))
+    : card(`<div class="allclear"><span class="ico">${svg('check', 2.5)}</span><div><div style="font-weight:800">All clear</div><div style="color:var(--sub);font-size:14px">No missing work, low grades or urgent email.</div></div></div>`);
 
   let dayBlocks = '';
   if (soon.length) {
@@ -379,41 +502,44 @@ function homeView() {
     dayBlocks = (today.length ? `<div class="day today" style="margin-top:0">Today</div>` + card(today.map(eventRow).join('')) : '') +
       (tom.length ? `<div class="day">Tomorrow</div>` + card(tom.map(eventRow).join('')) : '');
   } else if (next.length) {
-    dayBlocks = `<div class="empty" style="padding:0 4px 8px">Nothing today or tomorrow. Next up:</div>` + card(next.map(e => eventRow(e).replace('<div class="time">', `<div class="time" style="font-size:12.5px">${esc(fmt(e.Start, { month: 'short', day: 'numeric' }))}<br>`)).join(''));
+    dayBlocks = card(`<div class="empty" style="padding:12px 16px 4px;font-size:14px">Nothing today or tomorrow. Next up:</div>` + next.map(e => eventRow(Object.assign({ _date: true }, e))).join(''));
   } else {
     dayBlocks = card(`<div class="empty">${(S.data.feeds || []).length ? 'Nothing on the calendar.' : 'Add team calendars in Settings.'}</div>`);
   }
 
   const gradeBody = !grades.length ? card(`<div class="empty">${hasIC ? 'No grades posted yet.' : 'Add the Infinite Campus login in Settings.'}</div>`) :
     card([...new Set(grades.map(g => g.Kid))].map(kid => {
-      // Homeroom carries no real grade; it stays on the Grades tab.
       const all = grades.filter(g => g.Kid === kid);
       const list = all.filter(g => !/homeroom/i.test(g.Course)).sort((a, b) => (pct(a) ?? 999) - (pct(b) ?? 999));
       const head = S.kid === 'all' ? `<div class="kidhead"><span class="dot" style="background:${esc(kidColor(kid))}"></span>${esc(kidName(kid))} <span class="muted">${esc(all[0].Term)}</span></div>` : '';
-      // Standards-based report cards (no percents): one line per mark instead of a tile per subject.
       if (list.length && list.every(g => pct(g) == null)) {
         const marks = {};
         list.forEach(g => (marks[g.Grade] = marks[g.Grade] || []).push(shortCourse(g.Course)));
         const label = { M: 'meets standard', E: 'exceeds', P: 'progressing', B: 'beginning', S: 'satisfactory', N: 'needs improvement' };
-        return head + Object.entries(marks).map(([m, subj]) => `<button class="item" data-tab="grades"><div class="body"><div class="t"><span style="font-size:20px;margin-right:8px">${esc(m)}</span>${label[m] ? esc(label[m]) : ''}</div>
-          <div class="s">${subj.length === all.filter(g => !/homeroom/i.test(g.Course)).length && subj.length > 2 ? 'All ' + subj.length + ' subjects' : esc(subj.join(', '))}</div></div><span class="chev">${svg('chev')}</span></button>`).join('');
+        return head + Object.entries(marks).map(([m, subj]) => `<button class="item" data-tab="grades"><div class="body"><div class="t"><span style="font-size:22px;font-weight:800;margin-right:8px">${esc(m)}</span>${label[m] ? esc(label[m]) : ''}</div>
+          <div class="s">${subj.length === list.length && subj.length > 2 ? 'All ' + subj.length + ' subjects' : esc(subj.join(', '))}</div></div><span class="chev">${svg('chev')}</span></button>`).join('');
       }
-      return head + `<div class="gradegrid">${list.map(g => `<button class="gtile ${level(pct(g))}" data-tab="grades" style="text-align:left"><div class="c">${esc(shortCourse(g.Course))}</div><div class="g">${esc(g.Grade)}${pct(g) != null ? `<span class="p">${Math.round(pct(g))}%</span>` : ''}</div></button>`).join('')}</div>`;
+      return head + `<div class="gradegrid">${list.map(g => `<button class="gtile ${level(pct(g))}" data-tab="grades"><div class="c">${esc(shortCourse(g.Course))}</div><div class="g">${esc(g.Grade)}${pct(g) != null ? `<span class="p">${Math.round(pct(g))}%</span>` : ''}${trendTag(trend(g.Kid, g.Course))}</div></button>`).join('')}</div>`;
     }).join(''));
+
+  const todoBody = card((td.length ? td.slice(0, 8).map(todoRow).join('') : `<div class="empty" style="padding:14px 16px">Nothing on the list.</div>`) +
+    `<form class="addrow" id="todoForm" onsubmit="return false"><input type="text" id="todoText" placeholder="Add a to-do…" enterkeyhint="done">${kidSelect('todoKid', S.kid === 'all' ? 'both' : S.kid)}<button class="btn small royal" id="todoAdd">Add</button></form>`);
 
   return `
     <div class="stats">
-      <button class="stat ${missing().length ? 'bad' : 'good'}" data-tab="assignments"><div class="n">${missing().length}</div><div class="l">Missing work</div></button>
+      <button class="stat lead ${missing().length ? 'bad' : ''}" data-tab="assignments" data-af="missing"><div class="n">${missing().length}</div><div class="l">Missing work</div></button>
       <button class="stat" data-tab="assignments" data-af="upcoming"><div class="n">${due.length}</div><div class="l">Due this week</div></button>
       <button class="stat" data-tab="calendar"><div class="n">${weekEvents}</div><div class="l">Events this week</div></button>
     </div>
+    ${weekStrip()}
     <div class="home-grid"><div>
-      ${section('Needs attention', attBody)}
+      ${section(`Needs attention${att.length ? ` <span class="count ${att.some(a => a.sev === 0) ? 'red' : ''}">${att.length}</span>` : ''}`, attBody)}
       ${section('Coming up', dayBlocks, ['calendar', 'Calendar'])}
       ${due.length ? section('Due this week', card(due.slice(0, 6).map(assignmentRow).join('')), ['assignments', 'All work']) : ''}
+      ${section(`Family to-dos${openTodos().length ? ` <span class="count">${openTodos().length}</span>` : ''}`, todoBody)}
     </div><div>
       ${section('Grades', gradeBody, ['grades', 'Details'])}
-      ${section('New school email', mail.length ? card(mail.map(emailRow).join('')) : card(`<div class="empty">No new email this week.</div>`), ['email', 'All email'])}
+      ${section('New school email', mail.length ? card(mail.map(e => emailRow(e, false)).join('')) : card(`<div class="empty">No new email this week.</div>`), ['email', 'All email'])}
     </div></div>`;
 }
 
@@ -421,24 +547,24 @@ function assignmentsView() {
   const all = assignments();
   const sets = {
     missing: ['Missing', missing()],
-    upcoming: ['Due soon', all.filter(a => ['Upcoming', 'Turned in', 'Not graded'].includes(a.Status) && new Date(a.Due) >= Date.now() - DAY).sort((a, b) => new Date(a.Due) - new Date(b.Due))],
+    upcoming: ['Due soon', all.filter(a => OPEN_WORK.includes(a.Status) && new Date(a.Due) >= Date.now() - DAY).sort((a, b) => new Date(a.Due) - new Date(b.Due))],
     graded: ['Graded', all.filter(a => a.Status === 'Graded').sort((a, b) => new Date(b.Due) - new Date(a.Due))],
     all: ['All', all.slice().sort((a, b) => new Date(b.Due) - new Date(a.Due))],
   };
   const list = sets[S.aFilter][1];
   const noIC = !S.data.settings.icPassSet;
   const assignMail = emails().filter(e => ['Assignments', 'Missing work'].includes(e.Category) && !isTrue(e.Handled)).slice(0, 5);
-  return `<div class="seg">${Object.entries(sets).map(([k, [l, x]]) => `<button class="${S.aFilter === k ? 'on' : ''}" data-af="${k}">${l} · ${x.length}</button>`).join('')}</div>
+  return `<div class="section" style="margin-top:0"><div class="seg">${Object.entries(sets).map(([k, [l, x]]) => `<button class="${S.aFilter === k ? 'on' : ''}" data-af="${k}">${l} · ${x.length}</button>`).join('')}</div></div>
     <div class="section" style="margin-top:12px">${card(list.length ? list.slice(0, 150).map(assignmentRow).join('') :
-      `<div class="empty">${noIC ? 'Add the Infinite Campus login in Settings.' : S.aFilter === 'missing' ? 'Nothing missing. 🎉' : 'Nothing here.'}</div>`)}</div>
-    ${assignMail.length ? section('From teacher apps', card(assignMail.map(emailRow).join(''))) : ''}`;
+      `<div class="empty">${noIC ? 'Add the Infinite Campus login in Settings.' : S.aFilter === 'missing' ? 'Nothing missing. Go Royals!' : 'Nothing here.'}</div>`)}</div>
+    ${assignMail.length ? section('From teacher apps', card(assignMail.map(e => emailRow(e, true)).join(''))) : ''}`;
 }
 
 function gradesView() {
   const rows = (S.data.grades || []).filter(g => forKid(g.Kid));
-  if (!rows.length) return section('Grades', card(`<div class="empty">${S.data.settings.icPassSet ? 'No grades posted yet.' : 'Add the Infinite Campus login in Settings.'}</div>`));
+  if (!rows.length) return `<div class="section" style="margin-top:0">${card(`<div class="empty">${S.data.settings.icPassSet ? 'No grades posted yet.' : 'Add the Infinite Campus login in Settings.'}</div>`)}</div>`;
   const cur = latestGrades();
-  return [...new Set(rows.map(r => r.Kid))].map(kid => {
+  return [...new Set(rows.map(r => r.Kid))].map((kid, idx) => {
     const kr = rows.filter(r => r.Kid === kid);
     const now = cur.filter(g => g.Kid === kid);
     const term = now[0] ? now[0].Term : '';
@@ -446,43 +572,51 @@ function gradesView() {
       const p = pct(g);
       return `<div class="item"><div class="body"><div class="t">${esc(g.Course)}</div><div class="s">${esc(g.Teacher || g.Task)}</div>
         ${p != null ? `<div class="meter ${level(p)}"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></div>` : ''}</div>
-        <div class="r"><div style="font-size:20px;font-weight:700;color:var(--${level(p) === 'low' ? 'red' : level(p) === 'mid' ? 'amber' : 'ink'})">${esc(g.Grade)}</div>${p != null ? `<div>${p}%</div>` : ''}</div></div>`;
+        ${sparkline(g.Kid, g.Course)}
+        <div class="r" style="min-width:54px"><div style="font-size:22px;font-weight:800;color:var(--${level(p) === 'low' ? 'red' : level(p) === 'mid' ? 'amber' : 'ink'})">${esc(g.Grade)}</div>${p != null ? `<div>${p}%</div>` : ''}${trendTag(trend(g.Kid, g.Course))}</div></div>`;
     }).join('');
     const ytd = kr.filter(r => r.Term === 'Year to date');
     const older = [...new Set(kr.filter(r => r.Term !== term && r.Term !== 'Year to date').map(r => r.Term))];
     const table = list => list.map(r => `<div class="item"><div class="body"><div class="t" style="font-weight:500">${esc(r.Course)}</div><div class="s">${esc(r.Task)}</div></div><div class="r"><b style="color:var(--ink)">${esc(r.Grade)}</b>${r.Percent !== '' ? ' · ' + esc(r.Percent) + '%' : ''}</div></div>`).join('');
-    return section(`<span class="dot" style="background:${esc(kidColor(kid))};margin-right:6px"></span>${esc(kidName(kid))} · ${esc(term)}`,
+    const block = section(`<span class="dot" style="background:${esc(kidColor(kid))}"></span>${esc(kidName(kid))} <span class="count">${esc(term)}</span>`,
       card(curRows +
         (ytd.length ? `<details><summary>Year to date (${ytd.length})</summary>${table(ytd)}</details>` : '') +
         older.map(t => `<details><summary>${esc(t)} (${kr.filter(r => r.Term === t).length})</summary>${table(kr.filter(r => r.Term === t))}</details>`).join('')));
-  }).join('');
+    return idx === 0 ? block.replace('class="section"', 'class="section" style="margin-top:52px"') : block;
+  }).join('') + `<div class="note" style="text-align:center;margin-top:14px">▲▼ show the change since last week. The trend lines fill in as the app syncs each day.</div>`;
 }
 
 function calendarView() {
   const start = new Date(new Date().setHours(0, 0, 0, 0));
-  const list = events().filter(e => new Date(e.End || e.Start) >= start && new Date(e.Start) < Date.now() + 60 * DAY);
-  if (!list.length) return section('Calendar', card(`<div class="empty">${(S.data.feeds || []).length ? 'Nothing in the next 60 days.' : 'Add team calendar links in Settings.'}</div>`));
+  const end = Date.now() + 60 * DAY;
+  const items = events().filter(e => new Date(e.End || e.Start) >= start && new Date(e.Start) < end).map(e => ({ when: new Date(e.Start), html: eventRow(e), allDay: isTrue(e.AllDay) }))
+    .concat(assignments().filter(a => a.Due && OPEN_WORK.concat(['Missing']).includes(a.Status) && new Date(a.Due) >= start && new Date(a.Due) < end).map(a => ({ when: new Date(a.Due), html: dueRow(a), due: true })))
+    .sort((a, b) => (dayKey(a.when) === dayKey(b.when) ? ((a.due ? 1 : 0) - (b.due ? 1 : 0)) || (a.when - b.when) : a.when - b.when));
+  if (!items.length) return `<div class="section" style="margin-top:0">${card(`<div class="empty">${(S.data.feeds || []).length ? 'Nothing in the next 60 days.' : 'Add team calendar links in Settings.'}</div>`)}</div>`;
   const days = [];
-  list.forEach(e => { const k = dayKey(e.Start); if (!days.length || days[days.length - 1].k !== k) days.push({ k, d: e.Start, items: [] }); days[days.length - 1].items.push(e); });
-  return days.map((d, i) => `<div class="day ${isToday(d.d) ? 'today' : ''}" ${i === 0 ? 'style="margin-top:14px"' : ''}>${esc(dayLabel(d.d))}</div>` + card(d.items.map(eventRow).join(''))).join('');
+  items.forEach(x => { const k = dayKey(x.when); if (!days.length || days[days.length - 1].k !== k) days.push({ k, d: x.when, items: [] }); days[days.length - 1].items.push(x); });
+  return days.map((d, i) => `<div class="day ${isToday(d.d) ? 'today' : ''}" id="${dayId(d.d)}" ${i === 0 ? 'style="margin-top:52px"' : ''}>${esc(dayLabel(d.d))}</div>` + card(d.items.map(x => x.html).join(''))).join('');
 }
 
 function emailView() {
   const all = emails();
   const cats = ['All', ...[...new Set(all.map(e => e.Category))].sort()];
-  const list = all.filter(e => (S.eCat === 'All' || e.Category === S.eCat) && (S.showDone || !isTrue(e.Handled)));
-  return `<div class="seg">${cats.map(c => `<button class="${S.eCat === c ? 'on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
-    <label class="toggle"><input type="checkbox" id="showDone" ${S.showDone ? 'checked' : ''}> Show emails marked done</label>
-    <div class="section" style="margin-top:10px">${card(list.length ? list.slice(0, 150).map(emailRow).join('') : `<div class="empty">Nothing here.</div>`)}</div>`;
+  const q = S.eQuery.trim().toLowerCase();
+  const list = all.filter(e => (S.eCat === 'All' || e.Category === S.eCat) && (S.showDone || q || !isTrue(e.Handled)) &&
+    (!q || [e.Subject, e.Snippet, e.From, e.Source].join(' ').toLowerCase().includes(q)));
+  return `<div class="toolbar"><div class="search">${svg('search')}<input type="search" id="eSearch" placeholder="Search school email" value="${esc(S.eQuery)}" autocomplete="off"></div>
+      <div class="seg">${cats.map(c => `<button class="${S.eCat === c ? 'on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+      <label class="toggle" style="margin:8px 4px 0"><input type="checkbox" id="showDone" ${S.showDone ? 'checked' : ''}> Show emails marked done</label></div>
+    <div class="section" style="margin-top:12px" id="emailList">${card(list.length ? list.slice(0, 150).map(e => emailRow(e, true)).join('') : `<div class="empty">${q ? 'No email matches that search.' : 'Nothing here.'}</div>`)}</div>`;
 }
 
 function settingsView() {
   const st = S.data.settings;
   const kids = S.data.kids || [];
   const feeds = (S.data.feeds || []).length ? S.data.feeds : [{ Kid: 'both', Name: '', Url: '', Enabled: true }];
-  return section('Kids', card(`<div class="form" id="kidsBox">${kids.map(kidBlock).join('')}
+  return `<div class="section" style="margin-top:0"><div class="head"><h2>Kids</h2></div>` + card(`<div class="form" id="kidsBox">${kids.map(kidBlock).join('')}
       <button class="btn small" id="addKid">+ Add a kid</button>
-      <div class="note">An email goes to a kid when it has their first name or one of their keywords. Short all-caps codes like RES only match in capitals. Email that matches nobody shows for both.</div></div>`)) +
+      <div class="note">An email goes to a kid when it has their first name or one of their keywords. Short all-caps codes like RES only match in capitals. Email that matches nobody shows for both.</div></div>`) + `</div>` +
     section('Calendars & team schedules', card(`<div class="form"><div id="feedsBox">${feeds.map(feedBlock).join('')}</div>
       <button class="btn small" id="addFeed">+ Add calendar</button>
       <ul class="help">
@@ -510,7 +644,7 @@ function settingsView() {
 }
 function kidBlock(k) {
   return `<div class="block" data-id="${esc(k.Id)}" data-pid="${esc(k.ICPersonId || '')}">
-    <div class="rowf"><input type="color" class="k-color" value="${esc(k.Color || '#2b5fd9')}"><input class="k-name" placeholder="Name" value="${esc(k.Name)}"><input class="k-grade" placeholder="Gr" value="${esc(k.Grade)}" style="width:64px;flex:none"></div>
+    <div class="rowf"><input type="color" class="k-color" value="${esc(k.Color || '#1f4fd8')}"><input class="k-name" placeholder="Name" value="${esc(k.Name)}"><input class="k-grade" placeholder="Gr" value="${esc(k.Grade)}" style="width:64px;flex:none"></div>
     <div class="field" style="margin:8px 0 0"><input class="k-school" placeholder="School" value="${esc(k.School)}"></div>
     <div class="field" style="margin:8px 0 0"><input class="k-kw" placeholder="Email keywords: school code, team, coach" value="${esc(k.Keywords)}"></div></div>`;
 }
@@ -520,7 +654,7 @@ function feedBlock(f) {
   return `<div class="block feed">
     <div class="rowf"><input class="f-name" placeholder="Name, e.g. Hockey" value="${esc(f.Name)}"><select class="f-kid" style="width:130px;flex:none">${opts}</select></div>
     <div class="field" style="margin:8px 0 0"><input class="f-url" placeholder="webcal://… or https://…" value="${esc(f.Url)}" autocapitalize="off"></div>
-    <div class="rowf" style="margin-top:8px;justify-content:space-between"><label class="toggle" style="margin:0"><input type="checkbox" class="f-on" ${f.Enabled === false || f.Enabled === 'FALSE' ? '' : 'checked'}> On</label><button class="btn small f-del">Remove</button></div></div>`;
+    <div class="rowf" style="margin-top:8px;justify-content:space-between"><label class="toggle"><input type="checkbox" class="f-on" ${f.Enabled === false || f.Enabled === 'FALSE' ? '' : 'checked'}> On</label><button class="btn small f-del">Remove</button></div></div>`;
 }
 function collectSettings() {
   const kids = [...document.querySelectorAll('#kidsBox .block')].map(b => ({
@@ -538,13 +672,22 @@ function collectSettings() {
 /* ---------- render ---------- */
 function render() {
   if (!S.data) return;
+  $('today').textContent = fmt(new Date(), { weekday: 'long', month: 'long', day: 'numeric' });
+  $('title').textContent = S.tab === 'home' ? (S.kid === 'all' ? 'School' : kidName(S.kid)) : ({ assignments: 'Schoolwork', grades: 'Grades', calendar: 'Calendar', email: 'School email', settings: 'Settings' })[S.tab];
   $('upd').textContent = S.syncing ? 'Syncing…' : ago(S.data.lastSync);
   $('syncBtn').classList.toggle('spin', S.syncing);
   $('kids').innerHTML = [['all', 'Both', null]].concat((S.data.kids || []).map(k => [k.Id, k.Name, k.Color]))
     .map(([id, n, c]) => `<button class="${S.kid === id ? 'on' : ''}" data-kid="${esc(id)}">${c ? `<span class="dot" style="background:${esc(c)}"></span>` : ''}${esc(n)}</button>`).join('');
-  const badges = { home: attention().filter(a => a.sev === 0).length, assignments: 0, email: recentOpen(7).length };
+  const badges = { home: attention().filter(a => a.sev === 0).length, email: recentOpen(7).length };
   $('tabs').innerHTML = TABS.map(([id, l, ic]) => `<button class="${S.tab === id ? 'on' : ''}" data-tab="${id}">${svg(ic, S.tab === id ? 2.3 : 1.8)}${l}${badges[id] ? `<span class="badge">${badges[id] > 99 ? '99+' : badges[id]}</span>` : ''}</button>`).join('');
   $('view').innerHTML = ({ home: homeView, assignments: assignmentsView, grades: gradesView, calendar: calendarView, email: emailView, settings: settingsView })[S.tab]();
+  if (S.scrollTo) { const el = $(S.scrollTo); S.scrollTo = ''; if (el) el.scrollIntoView({ block: 'start' }); }
+}
+
+/* ---------- to-dos ---------- */
+async function saveTodo(t, okMsg) {
+  try { S.data.todos = await call('saveTodo', t); render(); if (okMsg) toast(okMsg); }
+  catch (e) { fail(e); }
 }
 
 /* ---------- events ---------- */
@@ -560,9 +703,35 @@ document.addEventListener('click', async ev => {
     call('setHandled', t.dataset.done, val).catch(fail);
     return;
   }
+  if (t.dataset.tick) {
+    const td = (S.data.todos || []).find(x => String(x.Id) === t.dataset.tick);
+    if (!td) return;
+    const done = !isTrue(td.Done);
+    td.Done = done; td.DoneAt = done ? new Date().toISOString() : '';
+    render();
+    return saveTodo(Object.assign({}, td, { Done: done }));
+  }
+  if (t.dataset.deltodo) {
+    S.data.todos = (S.data.todos || []).filter(x => String(x.Id) !== t.dataset.deltodo);
+    render();
+    return saveTodo({ Id: t.dataset.deltodo, remove: true });
+  }
+  if (t.dataset.todofrom) {
+    const e = (S.data.emails || []).find(x => String(x.MessageId) === t.dataset.todofrom);
+    if (!e) return;
+    return saveTodo({ Text: e.Subject, Kid: kidsOf(e.Kids).length === 1 ? kidsOf(e.Kids)[0] : 'both', Link: gmailLink(e.ThreadId), Done: false }, 'Added to family to-dos');
+  }
+  if (t.id === 'todoAdd') {
+    const text = $('todoText').value.trim();
+    if (!text) { $('todoText').focus(); return; }
+    const kid = $('todoKid').value;
+    $('todoText').value = '';
+    return saveTodo({ Text: text, Kid: kid, Done: false }, 'Added');
+  }
+  if (t.dataset.day) { S.tab = 'calendar'; S.scrollTo = t.dataset.day; render(); return; }
   if (t.dataset.tab) {
     S.tab = t.dataset.tab;
-    if (t.dataset.af) S.aFilter = t.dataset.af; else if (S.tab === 'assignments' && t.classList.contains('stat')) S.aFilter = 'missing';
+    if (t.dataset.af) S.aFilter = t.dataset.af;
     render(); window.scrollTo(0, 0); return;
   }
   if (t.dataset.af) { S.aFilter = t.dataset.af; return render(); }
@@ -572,7 +741,7 @@ document.addEventListener('click', async ev => {
   if (t.id === 'pinEye') { const i = $('pinInput'); i.type = i.type === 'password' ? 'text' : 'password'; i.focus(); return; }
   if (t.id === 'addFeed') { $('feedsBox').insertAdjacentHTML('beforeend', feedBlock({ Kid: 'both', Name: '', Url: '', Enabled: true })); return; }
   if (t.classList.contains('f-del')) { t.closest('.feed').remove(); return; }
-  if (t.id === 'addKid') { t.insertAdjacentHTML('beforebegin', kidBlock({ Id: 'new-' + Date.now(), Name: '', Color: '#1a7f45' })); return; }
+  if (t.id === 'addKid') { t.insertAdjacentHTML('beforebegin', kidBlock({ Id: 'new-' + Date.now(), Name: '', Color: '#15803d' })); return; }
   if (t.id === 'clearIc') { t.disabled = true; await call('saveSettings', { clearIc: true }).catch(fail); toast('Login removed'); return load(); }
   if (t.id === 'saveSettings') {
     t.disabled = true; t.textContent = 'Saving…';
@@ -587,8 +756,20 @@ document.addEventListener('click', async ev => {
   }
 });
 document.addEventListener('change', ev => { if (ev.target.id === 'showDone') { S.showDone = ev.target.checked; render(); } });
-document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'pinInput') { ev.preventDefault(); unlock(); } });
-document.addEventListener('input', ev => { if (ev.target.id === 'pinInput') $('pinMsg').textContent = ''; });
+document.addEventListener('keydown', ev => {
+  if (ev.key !== 'Enter') return;
+  if (ev.target.id === 'pinInput') { ev.preventDefault(); unlock(); }
+  if (ev.target.id === 'todoText') { ev.preventDefault(); $('todoAdd').click(); }
+});
+document.addEventListener('input', ev => {
+  if (ev.target.id === 'pinInput') $('pinMsg').textContent = '';
+  if (ev.target.id === 'eSearch') {
+    // Re-render only the list so the search box keeps focus and the keyboard stays up.
+    S.eQuery = ev.target.value;
+    const tmp = document.createElement('div'); tmp.innerHTML = emailView();
+    $('emailList').replaceWith(tmp.querySelector('#emailList'));
+  }
+});
 
 /* ---------- PIN ---------- */
 function showGate(msg, shake) {
@@ -635,7 +816,6 @@ function opened() {
   render();
   if (!S.data.lastSync) sync();
 }
-
 function fail(e) {
   const msg = (e && e.message) || String(e);
   const nice = pinError(msg);
@@ -663,6 +843,12 @@ async function sync() {
   S.syncing = false; render();
 }
 setInterval(() => { if (S.data && !S.syncing) $('upd').textContent = ago(S.data.lastSync); }, 60000);
+// Coming back to the app after a while: refresh what's on screen.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && S.data && S.pin && !S.syncing && S.tab !== 'settings') {
+    call('getDashboard').then(d => { S.data = d; render(); }).catch(() => {});
+  }
+});
 load();
 </script>
 </body>
