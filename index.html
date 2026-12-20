@@ -227,6 +227,24 @@
   #gate.shake .pinwrap { animation: shake .35s; }
   @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
 
+  /* email viewer */
+  #viewer { position: fixed; inset: 0; z-index: 35; background: var(--bg); display: none; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  #viewer .vbar { position: sticky; top: 0; z-index: 2; background: var(--hero); color: #fff; padding: calc(10px + env(safe-area-inset-top)) 12px 12px; display: flex; align-items: center; gap: 8px; }
+  #viewer .vbar .back { display: flex; align-items: center; gap: 2px; font-weight: 700; font-size: 16px; padding: 8px 10px 8px 4px; border-radius: 12px; }
+  #viewer .vbar .back svg { width: 22px; height: 22px; transform: rotate(180deg); }
+  #viewer .vbar .sp { flex: 1; }
+  #viewer .vbar .iconbtn { background: rgba(255,255,255,.14); width: auto; padding: 0 12px; font-size: 14px; font-weight: 700; gap: 6px; display: flex; }
+  #viewer .vbar .iconbtn svg { width: 18px; height: 18px; }
+  #viewer .vbar .iconbtn.on { background: #fff; color: var(--royal-ink); }
+  #viewer .vin { max-width: 760px; margin: 0 auto; padding: 14px 14px 0; }
+  #viewer h1 { font-size: 21px; line-height: 1.25; letter-spacing: -.02em; margin: 4px 2px 10px; }
+  #viewer .meta { font-size: 14px; color: var(--sub); padding: 12px 14px; line-height: 1.5; }
+  #viewer .meta b { color: var(--ink); }
+  #viewer .mailbody { margin-top: 10px; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  #viewer iframe { display: block; width: 100%; border: 0; min-height: 200px; background: #fff; }
+  #viewer .plain { white-space: pre-wrap; word-wrap: break-word; padding: 16px; color: #111; font-size: 15px; line-height: 1.5; }
+  #viewer .gm { display: block; text-align: center; padding: 16px; font-weight: 700; }
+
   @media (min-width: 900px) {
     .wrap, .tabs .in { max-width: 1060px; }
     .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; align-items: start; }
@@ -246,6 +264,7 @@
 </header>
 <main class="wrap" id="view"><div class="card"><div class="empty">Loading…</div></div></main>
 <nav class="tabs"><div class="in" id="tabs"></div></nav>
+<div id="viewer"></div>
 <div id="toast"></div>
 <div id="gate"><form class="gate-in" id="pinForm" autocomplete="on" onsubmit="return false">
   <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5L12 14z"/><path d="M6 11.5V16c2 1.8 4 2.5 6 2.5s4-.7 6-2.5v-4.5"/><path d="M22 9.5v5"/></svg></div>
@@ -277,6 +296,8 @@ const ICON = {
   chev: '<path d="m9 6 6 6-6 6"/>',
   pin: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  clip: '<path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L14 7"/>',
 };
 const svg = (k, sw) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw || 2}" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const TABS = [['home', 'Home', 'home'], ['assignments', 'Work', 'work'], ['grades', 'Grades', 'grades'], ['calendar', 'Calendar', 'cal'], ['email', 'Email', 'mail']];
@@ -405,7 +426,7 @@ function attention() {
   latestGrades().filter(g => (trend(g.Kid, g.Course) || 0) <= -3).forEach(g => out.push({ sev: 1, icon: 'grades', kid: g.Kid, title: `${shortCourse(g.Course)} dropped ${Math.abs(trend(g.Kid, g.Course))}%`, sub: `Now ${g.Grade} (${pct(g)}%) · since last week`, go: 'grades' }));
   events().filter(e => /^CANCEL/i.test(e.Title) && new Date(e.Start) < Date.now() + 7 * DAY && new Date(e.Start) > Date.now()).forEach(e => out.push({ sev: 1, icon: 'cal', kid: e.Kid, title: e.Title.replace(/^CANCELL?ED:\s*/i, '') + ' is cancelled', sub: dayLabel(e.Start) + ' · ' + e.Source, go: 'calendar' }));
   openTodos().filter(t => t.Due && toDate(t.Due) < new Date(Date.now() + DAY)).forEach(t => out.push({ sev: 1, icon: 'todo', kid: t.Kid, title: t.Text, sub: 'To-do · due ' + shortDay(t.Due), go: 'home' }));
-  recentOpen(7).filter(e => ALERT_CATS.includes(e.Category)).forEach(e => out.push({ sev: 2, icon: 'mail', kid: e.Kids, title: e.Subject, sub: `${e.Category} · ${shortDay(e.Date)}`, href: gmailLink(e.ThreadId) }));
+  recentOpen(7).filter(e => ALERT_CATS.includes(e.Category)).forEach(e => out.push({ sev: 2, icon: 'mail', kid: e.Kids, title: e.Subject, sub: `${e.Category} · ${shortDay(e.Date)}`, mid: e.MessageId }));
   return out.sort((a, b) => a.sev - b.sev);
 }
 
@@ -443,8 +464,8 @@ function emailRow(e, withTodo) {
   const done = isTrue(e.Handled);
   const who = kidSuffix(e.Kids);
   return `<div class="item ${done ? 'faded' : ''}"><span class="bar-k" style="background:${esc(barColor(e.Kids))}"></span>
-    <a class="body" href="${gmailLink(e.ThreadId)}" target="_blank"><div class="t">${esc(e.Subject)}</div>
-    <div class="s"><span class="chip sm ${CAT_CLASS[e.Category] || ''}">${esc(e.Category)}</span> ${who ? esc(who) + ' · ' : ''}${esc(e.Source)} · ${esc(shortDay(e.Date))}</div></a>
+    <button class="body" data-open="${esc(e.MessageId)}" style="text-align:left"><div class="t">${esc(e.Subject)}</div>
+    <div class="s"><span class="chip sm ${CAT_CLASS[e.Category] || ''}">${esc(e.Category)}</span> ${who ? esc(who) + ' · ' : ''}${esc(e.Source)} · ${esc(shortDay(e.Date))}</div></button>
     ${withTodo ? `<button class="mini" data-todofrom="${esc(e.MessageId)}" aria-label="Make a to-do">${svg('todo')}</button>` : ''}
     <button class="done-btn ${done ? 'on' : ''}" data-done="${esc(e.MessageId)}">${done ? 'Done' : 'Done?'}</button></div>`;
 }
@@ -453,8 +474,9 @@ function todoRow(t) {
   const who = kidSuffix(t.Kid);
   const overdue = !done && t.Due && toDate(t.Due) < new Date(new Date().setHours(0, 0, 0, 0));
   const bits = [who, t.Due ? 'due ' + shortDay(t.Due) : ''].filter(Boolean).join(' · ');
+  const mid = /^mid:/.test(String(t.Link || '')) ? String(t.Link).slice(4) : '';   // to-do made from an email
   return `<div class="todo ${done ? 'done' : ''}"><button class="tick" data-tick="${esc(t.Id)}" aria-label="${done ? 'Mark not done' : 'Mark done'}">${svg('check', 3)}</button>
-    <div class="body"><div class="t">${esc(t.Text)}</div>${bits || t.Link ? `<div class="s"${overdue ? ' style="color:var(--red);font-weight:700"' : ''}>${esc(bits)}${t.Link ? `${bits ? ' · ' : ''}<a href="${esc(t.Link)}" target="_blank">email</a>` : ''}</div>` : ''}</div>
+    <div class="body"><div class="t">${esc(t.Text)}</div>${bits || t.Link ? `<div class="s"${overdue ? ' style="color:var(--red);font-weight:700"' : ''}>${esc(bits)}${t.Link ? `${bits ? ' · ' : ''}${mid ? `<button data-open="${esc(mid)}" style="color:var(--accent);font-weight:600">email</button>` : `<a href="${esc(t.Link)}" target="_blank">email</a>`}` : ''}</div>` : ''}</div>
     ${done ? `<button class="mini" data-deltodo="${esc(t.Id)}" aria-label="Delete">${svg('trash')}</button>` : ''}</div>`;
 }
 const section = (title, body, more) => `<div class="section"><div class="head"><h2>${title}</h2>${more ? `<button data-tab="${more[0]}">${more[1]}</button>` : ''}</div>${body}</div>`;
@@ -492,7 +514,7 @@ function homeView() {
   const attBody = att.length
     ? card(att.slice(0, 8).map(a => {
         const inner = `<span class="ico">${svg(a.icon)}</span><div class="body"><div class="t">${esc(a.title)}</div><div class="s">${kidSuffix(a.kid) ? esc(kidSuffix(a.kid)) + ' · ' : ''}${esc(a.sub)}</div></div><span class="chev">${svg('chev')}</span>`;
-        return a.href ? `<a class="item sev${a.sev}" href="${a.href}" target="_blank">${inner}</a>` : `<button class="item sev${a.sev}" data-tab="${a.go}">${inner}</button>`;
+        return a.mid ? `<button class="item sev${a.sev}" data-open="${esc(a.mid)}">${inner}</button>` : `<button class="item sev${a.sev}" data-tab="${a.go}">${inner}</button>`;
       }).join('') + (att.length > 8 ? `<div class="empty" style="padding:10px 16px;font-size:14px">+${att.length - 8} more</div>` : ''))
     : card(`<div class="allclear"><span class="ico">${svg('check', 2.5)}</span><div><div style="font-weight:800">All clear</div><div style="color:var(--sub);font-size:14px">No missing work, low grades or urgent email.</div></div></div>`);
 
@@ -684,6 +706,53 @@ function render() {
   if (S.scrollTo) { const el = $(S.scrollTo); S.scrollTo = ''; if (el) el.scrollIntoView({ block: 'start' }); }
 }
 
+/* ---------- email viewer ---------- */
+async function openEmail(id) {
+  const e = (S.data.emails || []).find(x => String(x.MessageId) === String(id));
+  if (!e) return;
+  const v = $('viewer');
+  const done = isTrue(e.Handled);
+  v.innerHTML = `<div class="vbar"><button class="back" id="vBack">${svg('chev', 2.5)}Back</button><span class="sp"></span>
+      <button class="iconbtn" data-todofrom="${esc(e.MessageId)}">${svg('todo')} To-do</button>
+      <button class="iconbtn ${done ? 'on' : ''}" data-done="${esc(e.MessageId)}">${svg('check', 2.5)}<span> ${done ? 'Done' : 'Done?'}</span></button></div>
+    <div class="vin"><h1>${esc(e.Subject)}</h1>
+      <div class="card"><div class="meta" id="vMeta"><b>${esc(String(e.From).replace(/<.*>/, '').replace(/"/g, '').trim())}</b><br>${esc(fmt(e.Date, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}${kidsOf(e.Kids).length ? ' · ' + esc(kidsOf(e.Kids).map(kidName).join(' & ')) : ''}</div></div>
+      <div class="mailbody" id="vBody"><div class="empty">Loading the email…</div></div>
+      <a class="gm" href="${gmailLink(e.ThreadId)}" target="_blank">Open in Gmail ${svg('ext').replace('<svg', '<svg style="width:15px;height:15px;vertical-align:-2px"')}</a></div>`;
+  v.style.display = 'block'; v.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  // Lets the phone's Back gesture close the viewer. Apps Script's frame has no pushState, so it's optional there.
+  try { if (typeof history.pushState === 'function' && !(history.state && history.state.viewer)) history.pushState({ viewer: 1 }, ''); } catch (x) {}
+  try {
+    const m = await call('getEmail', id);
+    if ($('viewer').style.display !== 'block') return;
+    if (m.Attachments && m.Attachments.length) {
+      $('vMeta').insertAdjacentHTML('beforeend', `<div style="margin-top:6px">${svg('clip').replace('<svg', '<svg style="width:15px;height:15px;vertical-align:-2px"')} ${esc(m.Attachments.join(', '))} <span style="color:var(--faint)">(open in Gmail to view)</span></div>`);
+    }
+    const body = $('vBody');
+    if (m.Html) {
+      const f = document.createElement('iframe');
+      // No allow-scripts: nothing in the email can run. allow-same-origin only lets this page size the frame.
+      f.setAttribute('sandbox', 'allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+      f.setAttribute('referrerpolicy', 'no-referrer');
+      f.srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><meta name="viewport" content="width=device-width, initial-scale=1"><style>html,body{margin:0;background:#fff;color:#111}body{padding:14px;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}img{max-width:100%!important;height:auto!important}table{max-width:100%!important}td,th{max-width:100%}pre{white-space:pre-wrap}</style></head><body>${m.Html}</body></html>`;
+      const fit = () => { try { f.style.height = (f.contentDocument.documentElement.scrollHeight + 4) + 'px'; } catch (x) { f.style.height = '70vh'; } };
+      f.onload = () => { fit(); setTimeout(fit, 400); setTimeout(fit, 1500); try { f.contentDocument.querySelectorAll('img').forEach(i => i.addEventListener('load', fit)); } catch (x) {} };
+      body.innerHTML = ''; body.appendChild(f);
+    } else {
+      body.innerHTML = `<div class="plain">${esc(m.Text || '(This email has no text.)').replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noreferrer">$1</a>')}</div>`;
+    }
+  } catch (err) {
+    $('vBody').innerHTML = `<div class="empty">${esc((err && err.message) || String(err))}</div>`;
+    if (pinError(String(err && err.message)) != null) fail(err);
+  }
+}
+function closeEmail() {
+  $('viewer').style.display = 'none'; $('viewer').innerHTML = '';
+  document.body.style.overflow = '';
+}
+window.addEventListener('popstate', () => { if ($('viewer').style.display === 'block') closeEmail(); });
+
 /* ---------- to-dos ---------- */
 async function saveTodo(t, okMsg) {
   try { S.data.todos = await call('saveTodo', t); render(); if (okMsg) toast(okMsg); }
@@ -694,12 +763,15 @@ async function saveTodo(t, okMsg) {
 document.addEventListener('click', async ev => {
   const t = ev.target.closest('button');
   if (!t) return;
+  if (t.dataset.open) return openEmail(t.dataset.open);
+  if (t.id === 'vBack') { let st = null; try { st = history.state; } catch (x) {} return st && st.viewer ? history.back() : closeEmail(); }
   if (t.dataset.kid) { S.kid = t.dataset.kid; localStorage.setItem('fsd_kid', S.kid); return render(); }
   if (t.dataset.done) {
     const e = (S.data.emails || []).find(x => String(x.MessageId) === t.dataset.done);
     const val = !(e && isTrue(e.Handled));
     if (e) e.Handled = val;
     render();
+    document.querySelectorAll(`#viewer [data-done="${CSS.escape(t.dataset.done)}"]`).forEach(b => { b.classList.toggle('on', val); b.lastChild.textContent = val ? ' Done' : ' Done?'; });
     call('setHandled', t.dataset.done, val).catch(fail);
     return;
   }
@@ -719,7 +791,7 @@ document.addEventListener('click', async ev => {
   if (t.dataset.todofrom) {
     const e = (S.data.emails || []).find(x => String(x.MessageId) === t.dataset.todofrom);
     if (!e) return;
-    return saveTodo({ Text: e.Subject, Kid: kidsOf(e.Kids).length === 1 ? kidsOf(e.Kids)[0] : 'both', Link: gmailLink(e.ThreadId), Done: false }, 'Added to family to-dos');
+    return saveTodo({ Text: e.Subject, Kid: kidsOf(e.Kids).length === 1 ? kidsOf(e.Kids)[0] : 'both', Link: 'mid:' + e.MessageId, Done: false }, 'Added to family to-dos');
   }
   if (t.id === 'todoAdd') {
     const text = $('todoText').value.trim();
