@@ -720,7 +720,7 @@ async function refreshPush() {
 }
 function notifyCard() {
   const st = S.data.settings, n = st.notify || {};
-  const prefs = [['work', 'Missing work and grade drops'], ['mail', 'Attendance, schedule change and fee emails'], ['todo', 'New to-dos from email (sign-ups, payments)'], ['cxl', 'Cancelled practices and events'], ['eve', "Tomorrow's plan, each evening around 6"]];
+  const prefs = [['pay', 'Payments due'], ['reg', 'Sign-ups and registrations needed'], ['work', 'Missing assignments'], ['grade', 'A class grade falling below a B']];
   setTimeout(refreshPush, 0);
   return `<div class="form"><div id="pushBox">${pushHtml('')}</div>
     <div class="field" style="margin:14px 0 0"><label>Send alerts for (both phones)</label>${prefs.map(([k, l]) => `<label class="toggle" style="margin:8px 0"><input type="checkbox" class="n-pref" data-k="${k}" ${n[k] !== false ? 'checked' : ''}> ${l}</label>`).join('')}</div>
