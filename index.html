@@ -152,10 +152,22 @@
   .help li { margin-bottom: 5px; }
 
   #toast { position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-size: 14px; display: none; z-index: 30; max-width: 90vw; }
-  #gate { position: fixed; inset: 0; background: var(--bg); display: none; align-items: center; justify-content: center; z-index: 40; padding: 24px; }
-  #gate .card { width: 100%; max-width: 320px; padding: 24px; text-align: center; }
-  #gate h2 { margin: 0 0 14px; font-size: 19px; }
-  #gate input { text-align: center; font-size: 22px; letter-spacing: .3em; margin-bottom: 12px; }
+  #gate { position: fixed; inset: 0; background: var(--bg); display: none; flex-direction: column; align-items: center; justify-content: flex-start; z-index: 40; padding: calc(12vh + env(safe-area-inset-top)) 24px 24px; }
+  #gate .gate-in { width: 100%; max-width: 340px; text-align: center; }
+  #gate .logo { width: 64px; height: 64px; border-radius: 18px; background: #2b5fd9; color: #fff; display: grid; place-items: center; margin: 0 auto 18px; }
+  #gate .logo svg { width: 36px; height: 36px; }
+  #gate h2 { margin: 0 0 6px; font-size: 24px; letter-spacing: -.02em; }
+  #gate .hint { color: var(--sub); font-size: 15px; margin: 0 0 22px; }
+  #gate .pinwrap { position: relative; }
+  #gate input { text-align: center; font-size: 28px; letter-spacing: .35em; height: 60px; border-radius: 14px; border: 2px solid var(--line); background: var(--card); padding: 0 52px; }
+  #gate input:focus { outline: none; border-color: var(--accent); }
+  #gate .eye { position: absolute; right: 6px; top: 8px; width: 44px; height: 44px; color: var(--faint); display: grid; place-items: center; }
+  #gate .eye svg { width: 22px; height: 22px; }
+  #gate .msg { min-height: 22px; margin: 10px 0 12px; font-size: 15px; font-weight: 600; color: var(--red); }
+  #gate .btn.primary { height: 52px; font-size: 17px; border-radius: 14px; }
+  #gate .btn.primary:disabled { opacity: .6; }
+  #gate.shake .pinwrap { animation: shake .35s; }
+  @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
 
   @media (min-width: 900px) {
     main, .bar, .kids, .tabs .in { max-width: 1040px; }
@@ -176,11 +188,18 @@
 <main id="view"><div class="empty">Loading…</div></main>
 <nav class="tabs"><div class="in" id="tabs"></div></nav>
 <div id="toast"></div>
-<div id="gate"><div class="card">
-  <h2>Family PIN</h2>
-  <input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password">
-  <button class="btn primary" id="pinBtn">Open</button>
-</div></div>
+<div id="gate"><form class="gate-in" id="pinForm" autocomplete="on" onsubmit="return false">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5L12 14z"/><path d="M6 11.5V16c2 1.8 4 2.5 6 2.5s4-.7 6-2.5v-4.5"/><path d="M22 9.5v5"/></svg></div>
+  <h2>School Dashboard</h2>
+  <p class="hint">Enter the family PIN</p>
+  <input type="text" name="username" value="family" autocomplete="username" hidden>
+  <div class="pinwrap">
+    <input id="pinInput" name="password" type="password" inputmode="numeric" autocomplete="current-password" enterkeyhint="go" aria-label="Family PIN">
+    <button type="button" class="eye" id="pinEye" aria-label="Show PIN"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  </div>
+  <div class="msg" id="pinMsg"></div>
+  <button type="submit" class="btn primary" id="pinBtn">Unlock</button>
+</form></div>
 
 <script>
 const S = { data: null, kid: localStorage.getItem('fsd_kid') || 'all', tab: 'home', aFilter: 'missing', eCat: 'All', showDone: false, pin: localStorage.getItem('fsd_pin') || '', syncing: false };
@@ -549,7 +568,8 @@ document.addEventListener('click', async ev => {
   if (t.dataset.af) { S.aFilter = t.dataset.af; return render(); }
   if (t.dataset.cat) { S.eCat = t.dataset.cat; return render(); }
   if (t.id === 'syncBtn') return sync();
-  if (t.id === 'pinBtn') { S.pin = $('pinInput').value.trim(); localStorage.setItem('fsd_pin', S.pin); return load(); }
+  if (t.id === 'pinBtn') return unlock();
+  if (t.id === 'pinEye') { const i = $('pinInput'); i.type = i.type === 'password' ? 'text' : 'password'; i.focus(); return; }
   if (t.id === 'addFeed') { $('feedsBox').insertAdjacentHTML('beforeend', feedBlock({ Kid: 'both', Name: '', Url: '', Enabled: true })); return; }
   if (t.classList.contains('f-del')) { t.closest('.feed').remove(); return; }
   if (t.id === 'addKid') { t.insertAdjacentHTML('beforebegin', kidBlock({ Id: 'new-' + Date.now(), Name: '', Color: '#1a7f45' })); return; }
@@ -567,20 +587,72 @@ document.addEventListener('click', async ev => {
   }
 });
 document.addEventListener('change', ev => { if (ev.target.id === 'showDone') { S.showDone = ev.target.checked; render(); } });
-document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'pinInput') $('pinBtn').click(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'pinInput') { ev.preventDefault(); unlock(); } });
+document.addEventListener('input', ev => { if (ev.target.id === 'pinInput') $('pinMsg').textContent = ''; });
+
+/* ---------- PIN ---------- */
+function showGate(msg, shake) {
+  const g = $('gate');
+  g.style.display = 'flex';
+  $('pinMsg').textContent = msg || '';
+  $('pinBtn').disabled = false; $('pinBtn').textContent = 'Unlock';
+  if (shake) { g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake'); }
+  const i = $('pinInput');
+  if (shake) i.select(); else i.focus();
+}
+function pinError(msg) {
+  if (/PIN_REQUIRED/.test(msg)) return '';
+  if (/PIN_WRONG/.test(msg)) return "That PIN didn't work. Try again.";
+  const m = /PIN_LOCKED:(\d+)/.exec(msg);
+  if (m) return `Too many tries. Wait ${m[1]} minute${m[1] === '1' ? '' : 's'}, then try again.`;
+  if (/Too many wrong PINs/.test(msg)) return 'Too many tries. Wait a few minutes, then try again.';
+  return null;
+}
+let unlocking = false;
+async function unlock() {
+  if (unlocking) return;
+  const pin = $('pinInput').value.trim();
+  if (!pin) { showGate('Type the PIN first.', true); return; }
+  unlocking = true;
+  $('pinBtn').disabled = true; $('pinBtn').textContent = 'Checking…'; $('pinMsg').textContent = '';
+  S.pin = pin;
+  try {
+    S.data = await call('getDashboard');
+    localStorage.setItem('fsd_pin', pin);
+    $('pinInput').blur(); $('pinInput').value = '';
+    opened();
+  } catch (e) {
+    S.pin = '';
+    const msg = (e && e.message) || String(e);
+    const nice = pinError(msg);
+    showGate(nice == null ? msg : nice, true);
+  }
+  unlocking = false;
+}
+function opened() {
+  if (S.kid !== 'all' && !kidById(S.kid)) S.kid = 'all';
+  $('gate').style.display = 'none';
+  render();
+  if (!S.data.lastSync) sync();
+}
 
 function fail(e) {
   const msg = (e && e.message) || String(e);
-  if (/PIN_REQUIRED/.test(msg)) { $('gate').style.display = 'flex'; $('pinInput').value = ''; $('pinInput').focus(); return; }
+  const nice = pinError(msg);
+  if (nice != null) {
+    // A saved PIN that no longer works is forgotten, so the phone doesn't keep retrying it.
+    if (/PIN_WRONG|PIN_REQUIRED/.test(msg)) { S.pin = ''; localStorage.removeItem('fsd_pin'); }
+    showGate(nice, /PIN_WRONG/.test(msg));
+    return;
+  }
   toast(msg, 6000);
 }
 async function load() {
+  // No saved PIN: show the PIN screen right away instead of waiting on the server first.
+  if (!S.pin) showGate('');
   try {
     S.data = await call('getDashboard');
-    if (S.kid !== 'all' && !kidById(S.kid)) S.kid = 'all';
-    $('gate').style.display = 'none';
-    render();
-    if (!S.data.lastSync) sync();
+    opened();
   } catch (e) { fail(e); }
 }
 async function sync() {
